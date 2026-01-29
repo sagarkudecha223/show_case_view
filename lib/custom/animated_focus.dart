@@ -56,9 +56,7 @@ class AnimatedFocusLight extends StatefulWidget {
 
   @override
   // ignore: no_logic_in_create_state
-  AnimatedFocusLightState createState() => pulseEnable
-      ? AnimatedPulseFocusLightState()
-      : AnimatedStaticFocusLightState();
+  AnimatedFocusLightState createState() => AnimatedPulseFocusLightState();
 }
 
 abstract class AnimatedFocusLightState extends State<AnimatedFocusLight>
@@ -243,59 +241,6 @@ abstract class AnimatedFocusLightState extends State<AnimatedFocusLight>
   double _getPaddingFocus() => (widget.paddingFocus);
 }
 
-class AnimatedStaticFocusLightState extends AnimatedFocusLightState {
-  double get width =>
-      (_targetPosition?.size.width ?? 0) + _getPaddingFocus() * 4;
-
-  double get height =>
-      (_targetPosition?.size.height ?? 0) + _getPaddingFocus() * 4;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (_, child) {
-          _progressAnimated = _curvedAnimation.value;
-          return Stack(
-            children: <Widget>[
-              _getLightPaint(_targetFocus),
-              Positioned(
-                child: Container(
-                  color: Colors.transparent,
-                  width: width,
-                  height: height,
-                ),
-              ),
-            ],
-          );
-        },
-      ),
-    );
-  }
-
-  @override
-  Future<void> _revertAnimation() async {
-    await super._revertAnimation();
-    return _controller.reverse();
-  }
-
-  @override
-  void _listener(AnimationStatus status) {
-    if (status == AnimationStatus.completed) {
-      widget.focus?.call(_targetFocus);
-    }
-    if (status == AnimationStatus.dismissed) {
-      _goToFocus(nextIndex);
-    }
-
-    if (status == AnimationStatus.reverse) {
-      widget.removeFocus?.call();
-    }
-  }
-}
-
 class AnimatedPulseFocusLightState extends AnimatedFocusLightState {
   final defaultPulseAnimationDuration = const Duration(milliseconds: 500);
   final defaultPulseVariation = Tween(begin: 1.0, end: 0.99);
@@ -321,11 +266,7 @@ class AnimatedPulseFocusLightState extends AnimatedFocusLightState {
       duration: widget.pulseAnimationDuration ?? defaultPulseAnimationDuration,
     );
 
-    _tweenPulse = _createTweenAnimation(
-      // _targetFocus.pulseVariation ??
-      //     widget.pulseVariation ??
-      defaultPulseVariation,
-    );
+    _tweenPulse = _createTweenAnimation(defaultPulseVariation);
 
     _controllerPulse.addStatusListener(_listenerPulse);
   }
@@ -368,11 +309,7 @@ class AnimatedPulseFocusLightState extends AnimatedFocusLightState {
 
   @override
   Future<void> _runFocus() {
-    _tweenPulse = _createTweenAnimation(
-      // _targetFocus.pulseVariation ??
-      //     widget.pulseVariation ??
-      defaultPulseVariation,
-    );
+    _tweenPulse = _createTweenAnimation(defaultPulseVariation);
     _finishFocus = false;
     return super._runFocus();
   }

@@ -96,20 +96,6 @@ class _ShowcaseDemoScreenState extends State<ShowcaseDemoScreen> {
               initialFocus: _stepIndex,
               paddingFocus: 15,
             ),
-            // child: Positioned(
-            //   left: targetPos.dx - 6,
-            //   top: targetPos.dy - 6,
-            //   child: Container(
-            //     width: targetSize.width + 12,
-            //     height: targetSize.height + 12,
-            //     decoration: BoxDecoration(
-            //       // borderRadius: BorderRadius.circular(12),
-            //       shape: BoxShape.circle,
-            //       border: Border.all(color: Colors.white, width: 2),
-            //     ),
-            //   ),
-            // ),
-            // Tooltip
             Positioned(
               left: isLeft ? targetPos.dx + targetSize.width + padding : null,
               right: !isLeft ? screenSize.width - targetPos.dx + padding : null,
@@ -125,7 +111,7 @@ class _ShowcaseDemoScreenState extends State<ShowcaseDemoScreen> {
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: IntrinsicWidth(child: _buildTooltipContent(step)),
+                  child: _buildTooltipContent(step),
                 ),
               ),
             ),
